@@ -4,8 +4,15 @@ import { prisma } from './lib/prisma.js';
 
 const app = createApp();
 
-const server = app.listen(env.PORT, () => {
+const server = app.listen(env.PORT);
+
+server.once('listening', () => {
   console.log(`API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
+});
+
+server.once('error', (error) => {
+  console.error(`Could not start the server on port ${env.PORT}: ${error.message}`);
+  process.exit(1);
 });
 
 function shutdown(signal: string) {
